@@ -25,8 +25,8 @@ public final class Prefs {
     // ---- Session ----
     public static long getUserId(Context c) { return sp(c).getLong(KEY_USER_ID, -1); }
     public static boolean isLoggedIn(Context c) { return getUserId(c) > 0; }
-    public static void setUserId(Context c, long id) { sp(c).edit().putLong(KEY_USER_ID, id).commit(); }
-    public static void clearSession(Context c) { sp(c).edit().remove(KEY_USER_ID).commit(); }
+    public static void setUserId(Context c, long id) { sp(c).edit().putLong(KEY_USER_ID, id).apply(); }
+    public static void clearSession(Context c) { sp(c).edit().remove(KEY_USER_ID).apply(); }
 
     // ---- Settings ----
     public static int getThemeMode(Context c) {

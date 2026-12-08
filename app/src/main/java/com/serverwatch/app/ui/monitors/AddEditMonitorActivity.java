@@ -73,7 +73,7 @@ public class AddEditMonitorActivity extends AppCompatActivity {
         intervalLabels = new String[INTERVALS.length];
         for (int i = 0; i < INTERVALS.length; i++) intervalLabels[i] = intervalLabel(INTERVALS[i]);
         timeoutLabels = new String[TIMEOUTS.length];
-        for (int i = 0; i < TIMEOUTS.length; i++) timeoutLabels[i] = getString(R.string.seconds_fmt, TIMEOUTS[i]);
+        for (int i = 0; i < TIMEOUTS.length; i++) timeoutLabels[i] = getResources().getQuantityString(R.plurals.seconds_fmt, TIMEOUTS[i], TIMEOUTS[i]);
         actvInterval.setSimpleItems(intervalLabels);
         actvTimeout.setSimpleItems(timeoutLabels);
 
@@ -135,7 +135,7 @@ public class AddEditMonitorActivity extends AppCompatActivity {
     }
 
     private String intervalLabel(int min) {
-        if (min < 60) return getString(R.string.every_minutes, min);
+        if (min < 60) return getResources().getQuantityString(R.plurals.every_minutes, min, min);
         if (min < 1440) return getResources().getQuantityString(R.plurals.every_hours, min / 60, min / 60);
         return getString(R.string.every_day);
     }
