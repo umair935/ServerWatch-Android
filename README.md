@@ -44,7 +44,7 @@ app/src/main/java/com/serverwatch/app/
 ```
 
 ## Download the APK (no Android Studio needed)
-Every push is built and tested by GitHub Actions. Open the latest successful run under **Actions → Android CI**, download **ServerWatch-debug-apk**, unzip it and install the `.apk` on your phone (allow "Install unknown apps").
+Every push is built and tested by GitHub Actions. Go to **[Releases](https://github.com/umair935/ServerWatch-Android/releases/latest)**, download `ServerWatch-v1.0.0.apk` on your Android phone (8.0+), open it and allow "Install unknown apps".
 
 ## Run it
 1. Android Studio → **File → New → Project from Version Control** → `https://github.com/umair935/ServerWatch-Android.git`

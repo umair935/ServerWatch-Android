@@ -3,6 +3,7 @@ name: Android CI
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
 
@@ -41,6 +42,33 @@ jobs:
         run: ./gradlew lintDebug
         continue-on-error: true
 
+      - name: Summarise tests and lint
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import glob, os, xml.etree.ElementTree as ET
+          out = []
+          t = f = e = s = 0
+          for p in glob.glob('app/build/test-results/**/TEST-*.xml', recursive=True):
+              r = ET.parse(p).getroot()
+              t += int(r.get('tests', 0)); f += int(r.get('failures', 0))
+              e += int(r.get('errors', 0)); s += int(r.get('skipped', 0))
+          out.append(f"## Unit tests\n{t} run, {f} failures, {e} errors, {s} skipped\n")
+          issues = []
+          for p in glob.glob('app/build/reports/lint-results-*.xml'):
+              for i in ET.parse(p).getroot().iter('issue'):
+                  loc = i.find('location')
+                  where = f"{os.path.relpath(loc.get('file'))}:{loc.get('line', '')}" if loc is not None else ''
+                  issues.append((i.get('severity'), i.get('id'), where, i.get('message')))
+          out.append(f"## Lint\n{len(issues)} issues\n")
+          for sev, iid, where, msg in sorted(issues):
+              out.append(f"- **{sev}** `{iid}` {where} — {msg}")
+          text = "\n".join(out)
+          print(text)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as fh:
+              fh.write(text + "\n")
+          EOF
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
@@ -57,3 +85,28 @@ jobs:
             app/build/reports/
             app/build/test-results/
           if-no-files-found: ignore
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ServerWatch-debug-apk
+          path: apk
+
+      - name: Create release with APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mv apk/*.apk "ServerWatch-${TAG}.apk"
+          gh release create "$TAG" "ServerWatch-${TAG}.apk" \
+            --repo "${{ github.repository }}" \
+            --title "ServerWatch ${TAG}" \
+            --notes "Install: download ServerWatch-${TAG}.apk on your Android phone (Android 8.0+), open it and allow 'Install unknown apps'. This is a debug-signed build for testing; the Play Store version is built with your own release key (see PLAY_STORE_GUIDE.md)."
