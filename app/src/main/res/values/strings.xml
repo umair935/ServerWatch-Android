@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ServerWatch</string>
+    <string name="app_tagline">Know the moment your site goes down</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="clear">Clear</string>
+    <string name="cd_back">Back</string>
+    <string name="days_fmt">%1$d days</string>
+    <string name="seconds_fmt">%1$d seconds</string>
+    <string name="offline">You\'re offline. Connect to the internet and try again.</string>
+    <string name="setting_unavailable">This setting isn\'t available on your phone</string>
+    <string name="no_browser">No browser found</string>
+
+    <!-- Auth -->
+    <string name="welcome_back">Welcome back</string>
+    <string name="login_subtitle">Sign in to see the status of your services</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="full_name">Full name</string>
+    <string name="login">Sign in</string>
+    <string name="register">Create account</string>
+    <string name="no_account">New to ServerWatch?</string>
+    <string name="have_account">Already have an account?</string>
+    <string name="create_account_title">Create your account</string>
+    <string name="create_account_subtitle">Your monitors and history stay on this phone.</string>
+    <string name="password_helper">At least 8 characters, with a letter and a number</string>
+    <string name="agree_terms">I agree to the</string>
+    <string name="privacy_policy_link">Privacy Policy</string>
+    <string name="welcome_user">Welcome, %1$s!</string>
+    <string name="err_email">Enter a valid email address</string>
+    <string name="err_password_required">Enter your password</string>
+    <string name="err_invalid_login">Email or password is incorrect</string>
+    <string name="err_name">Enter your name (at least 2 letters)</string>
+    <string name="err_password_weak">Use 8+ characters with a letter and a number</string>
+    <string name="err_password_match">Passwords do not match</string>
+    <string name="err_terms">Please accept the Privacy Policy to continue</string>
+    <string name="err_email_taken">An account with this email already exists</string>
+
+    <!-- Tabs -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_monitors">Monitors</string>
+    <string name="tab_incidents">Incidents</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Status -->
+    <string name="status_up">Up</string>
+    <string name="status_down">Down</string>
+    <string name="status_paused">Paused</string>
+    <string name="status_pending">Pending</string>
+
+    <!-- Dashboard -->
+    <string name="headline_all_up">All systems operational</string>
+    <plurals name="headline_down">
+        <item quantity="one">%1$d monitor is down</item>
+        <item quantity="other">%1$d monitors are down</item>
+    </plurals>
+    <string name="headline_waiting">Waiting for the first checks</string>
+    <string name="headline_empty">Start monitoring</string>
+    <string name="subline_empty">Add a website, API or server to watch.</string>
+    <string name="last_check">Last check %1$s</string>
+    <string name="not_checked_yet">Not checked yet</string>
+    <string name="up">Up</string>
+    <string name="down">Down</string>
+    <string name="paused">Paused</string>
+    <string name="last_24h">Last 24 hours</string>
+    <string name="uptime">Uptime</string>
+    <string name="avg_response">Avg response</string>
+    <string name="checks">Checks</string>
+    <string name="check_all_now">Check all now</string>
+    <string name="checked_all">All monitors checked</string>
+    <string name="your_monitors">Your monitors</string>
+    <string name="add_monitor_fab">Add monitor</string>
+    <string name="empty_dashboard_title">Nothing to watch yet</string>
+    <string name="empty_dashboard_text">Add your website, API or server and ServerWatch will alert you the moment it goes down.</string>
+    <string name="notif_off_title">Alerts are switched off</string>
+    <string name="notif_off_text">Allow notifications so you hear about outages.</string>
+    <string name="enable">Enable</string>
+    <string name="notif_denied">Without notifications you won\'t get outage alerts. You can enable them in Settings.</string>
+    <string name="monitor_meta">%1$s · %2$s</string>
+
+    <!-- Monitors -->
+    <string name="search_monitors">Search by name or URL</string>
+    <string name="filter_all">All</string>
+    <string name="empty_monitors_title">No monitors yet</string>
+    <string name="empty_monitors_text">Tap \"Add monitor\" to watch your first website or server.</string>
+    <string name="empty_filter_title">No matches</string>
+    <string name="empty_filter_text">Try a different search or filter.</string>
+
+    <!-- Add / edit -->
+    <string name="add_monitor">Add monitor</string>
+    <string name="edit_monitor">Edit monitor</string>
+    <string name="section_what">What to monitor</string>
+    <string name="monitor_name">Name (e.g. My portfolio)</string>
+    <string name="type_http">Website</string>
+    <string name="type_keyword">Keyword</string>
+    <string name="type_port">TCP port</string>
+    <string name="type_help">Website: up when it answers 200–399. Keyword: page must also contain your text. TCP port: up when the port accepts connections.</string>
+    <string name="url">URL (e.g. https://example.com)</string>
+    <string name="keyword">Text that must appear on the page</string>
+    <string name="host">Host or IP (e.g. db.example.com)</string>
+    <string name="port">Port</string>
+    <string name="section_schedule">Schedule</string>
+    <string name="check_interval">Check interval</string>
+    <string name="timeout">Timeout</string>
+    <string name="every_minutes">Every %1$d minutes</string>
+    <plurals name="every_hours">
+        <item quantity="one">Every hour</item>
+        <item quantity="other">Every %1$d hours</item>
+    </plurals>
+    <string name="every_day">Every day</string>
+    <string name="interval_note">Android runs background checks about every 15 minutes at most.</string>
+    <string name="section_alerts">Alerts</string>
+    <string name="notify_me">Notify me</string>
+    <string name="notify_me_sub">When it goes down, comes back, or its SSL is expiring</string>
+    <string name="monitoring_active">Monitoring on</string>
+    <string name="monitoring_active_sub">Turn off to pause checks</string>
+    <string name="test_connection">Test connection</string>
+    <string name="test_ok">✓ %1$s · %2$s</string>
+    <string name="test_fail">✕ %1$s</string>
+    <string name="save_monitor">Save monitor</string>
+    <string name="err_monitor_name">Enter a name (up to 40 characters)</string>
+    <string name="err_url">Enter a valid http:// or https:// address</string>
+    <string name="err_keyword">Enter the text to look for (up to 100 characters)</string>
+    <string name="err_host">Enter a valid host name or IP address</string>
+    <string name="err_port">Enter a port from 1 to 65535</string>
+    <string name="monitor_added">Monitor added. Running the first check…</string>
+    <string name="monitor_updated">Monitor updated</string>
+    <string name="monitor_deleted">Monitor deleted</string>
+    <string name="delete_monitor_title">Delete %1$s?</string>
+    <string name="delete_monitor_message">Its check history and incidents will be deleted too.</string>
+
+    <!-- Detail -->
+    <string name="up_for">Up for %1$s</string>
+    <string name="down_for">Down for %1$s</string>
+    <string name="paused_hint">Monitoring is paused</string>
+    <string name="waiting_first_check">Waiting for the first check</string>
+    <string name="last_result">%1$s · %2$s</string>
+    <string name="uptime_24h">24 hours</string>
+    <string name="uptime_7d">7 days</string>
+    <string name="uptime_30d">30 days</string>
+    <string name="avg_24h">Avg (24h)</string>
+    <string name="ssl_certificate">SSL certificate</string>
+    <plurals name="ssl_valid_days">
+        <item quantity="one">Valid for %1$d more day</item>
+        <item quantity="other">Valid for %1$d more days</item>
+    </plurals>
+    <string name="ssl_expired">Certificate has expired</string>
+    <string name="ssl_expires_on">Expires %1$s</string>
+    <string name="response_time">Response time</string>
+    <string name="chart_empty">Not enough data yet</string>
+    <string name="chart_cd">Response time chart for the last %1$d checks. Average %2$s, highest %3$s.</string>
+    <string name="recent_checks">Recent checks</string>
+    <string name="no_checks">No checks yet</string>
+    <string name="recent_incidents">Recent incidents</string>
+    <string name="no_incidents_monitor">No incidents — nice!</string>
+    <string name="check_now">Check now</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="open">Open</string>
+    <string name="ongoing">Ongoing</string>
+    <string name="monitor_paused">Monitoring paused</string>
+    <string name="monitor_resumed">Monitoring resumed</string>
+
+    <!-- Incidents -->
+    <string name="filter_ongoing">Ongoing</string>
+    <string name="filter_resolved">Resolved</string>
+    <string name="incident_started">Started %1$s</string>
+    <string name="incident_ongoing">Ongoing · %1$s</string>
+    <string name="incident_resolved">Down for %1$s</string>
+    <string name="empty_incidents_title">No incidents</string>
+    <string name="empty_incidents">Outages will appear here. So far, so good!</string>
+    <string name="empty_ongoing">Nothing is down right now.</string>
+
+    <!-- Settings -->
+    <string name="member_since">Member since %1$s</string>
+    <string name="section_account">Account</string>
+    <string name="section_monitoring">Monitoring</string>
+    <string name="section_data">Data</string>
+    <string name="section_about">About</string>
+    <string name="edit_profile">Edit profile</string>
+    <string name="change_password">Change password</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="alerts">Outage alerts</string>
+    <string name="alerts_sub">Notifications for down, recovered and SSL expiry</string>
+    <string name="background_checks">Background monitoring</string>
+    <string name="background_checks_sub">Check monitors even when the app is closed</string>
+    <string name="retention">Keep check history for</string>
+    <string name="battery">Battery optimisation</string>
+    <string name="battery_sub">Exclude ServerWatch so background checks aren\'t delayed</string>
+    <string name="notification_settings">Notification settings</string>
+    <string name="notification_settings_sub">Sound, vibration and lock screen</string>
+    <string name="export_csv">Export report (CSV)</string>
+    <string name="export_csv_sub">Monitors, incidents and checks for Excel or Sheets</string>
+    <string name="export_done">Report saved</string>
+    <string name="export_failed">Could not save the report</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_sub">Delete all checks and incidents, keep monitors</string>
+    <string name="clear_history_message">All check results and incidents will be deleted. Your monitors stay.</string>
+    <string name="history_cleared">History cleared</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="about">About ServerWatch</string>
+    <string name="version_fmt">Version %1$s</string>
+    <string name="about_text">Version %1$s\n\nServerWatch checks your websites, APIs and servers on a schedule, alerts you when they go down or recover, warns before SSL certificates expire, and keeps an uptime history.\n\nAll data stays on this phone. Requests are sent only to the addresses you add.</string>
+    <string name="logout">Log out</string>
+    <string name="logout_message">Background monitoring stops until you sign in again.</string>
+    <string name="delete_account">Delete account</string>
+    <string name="delete_account_sub">Permanently erase your data from this phone</string>
+    <string name="delete_account_message">This permanently deletes your profile, monitors and history from this phone. This cannot be undone.</string>
+    <string name="account_deleted">Your account and data were deleted</string>
+    <string name="age_optional">Age (optional)</string>
+    <string name="phone_optional">Phone (optional)</string>
+    <string name="profile_updated">Profile updated</string>
+    <string name="current_password">Current password</string>
+    <string name="new_password">New password</string>
+    <string name="password_changed">Password changed</string>
+    <string name="err_current_password">Current password is incorrect</string>
+
+    <!-- Notifications -->
+    <string name="channel_down">Outage alerts</string>
+    <string name="channel_down_desc">When a monitor goes down</string>
+    <string name="channel_up">Recovery alerts</string>
+    <string name="channel_up_desc">When a monitor is back up</string>
+    <string name="channel_ssl">SSL expiry warnings</string>
+    <string name="channel_ssl_desc">When an HTTPS certificate is about to expire</string>
+    <string name="notif_down_title">🔴 %1$s is down</string>
+    <string name="notif_down_text">%1$s · detected at %2$s</string>
+    <string name="notif_up_title">🟢 %1$s is back up</string>
+    <string name="notif_up_text">It was down for %1$s</string>
+    <string name="notif_ssl_title">SSL certificate for %1$s</string>
+    <plurals name="notif_ssl_text">
+        <item quantity="one">Expires in %1$d day (%2$s). Renew it soon.</item>
+        <item quantity="other">Expires in %1$d days (%2$s). Renew it soon.</item>
+    </plurals>
+    <string name="notif_ssl_expired">The certificate has expired. Visitors will see a security warning.</string>
+
+    <string name="privacy_policy_html"><![CDATA[
+<b>Last updated: December 2026</b><br><br>
+ServerWatch (\"the app\") monitors the availability of websites, APIs and servers that you choose. This policy explains what the app does with information.<br><br>
+<b>1. Data we store</b><br>
+Your name, email address and optional phone number; the monitors you add (name, URL or host and port, keyword, schedule); and the results of each check (time, up/down, response time, status code, error message) and incidents.<br><br>
+<b>2. Where it is stored</b><br>
+Everything is stored only in a private database on your phone. ServerWatch has no servers of its own and does not upload, sell or share your data. There are no ads and no analytics.<br><br>
+<b>3. Network requests</b><br>
+To perform checks, the app connects only to the addresses you add. Those servers can see a normal web request from your phone\'s IP address with the user agent \"ServerWatch/1.0\". Only monitor services that you own or are allowed to monitor.<br><br>
+<b>4. Passwords</b><br>
+Your password is never stored. Only a salted, one-way PBKDF2 hash is kept.<br><br>
+<b>5. Permissions</b><br>
+• <i>Internet / network state</i> – to run checks, and to skip them while you are offline.<br>
+• <i>Notifications</i> – to alert you about outages, recoveries and expiring SSL certificates.<br><br>
+<b>6. Exporting and deleting data</b><br>
+Settings → Export report saves a CSV file to a location you choose. Settings → Delete account erases all of your data immediately. Uninstalling the app also removes it.<br><br>
+<b>7. Children</b><br>
+The app is not directed at children under 13.<br><br>
+<b>8. Contact</b><br>
+Questions? Email: your-email@example.com
+]]></string>
+</resources>
