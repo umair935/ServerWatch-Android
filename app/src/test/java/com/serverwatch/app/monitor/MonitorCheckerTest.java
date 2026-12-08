@@ -5,50 +5,32 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import com.serverwatch.app.data.Monitor;
-import com.sun.net.httpserver.HttpServer;
 
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.io.OutputStream;
-import java.net.InetSocketAddress;
 import java.net.ServerSocket;
-import java.nio.charset.StandardCharsets;
 
 /** Runs real checks against a tiny HTTP server started on localhost. */
 public class MonitorCheckerTest {
 
-    private HttpServer server;
+    private MiniHttpServer server;
     private String base;
 
     @Before
     public void startServer() throws Exception {
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/ok", ex -> reply(ex, 200, "Status: healthy"));
-        server.createContext("/error", ex -> reply(ex, 503, "Service down"));
-        server.createContext("/redirect", ex -> {
-            ex.getResponseHeaders().add("Location", "/ok");
-            ex.sendResponseHeaders(301, -1);
-            ex.close();
-        });
-        server.createContext("/slow", ex -> {
-            try { Thread.sleep(3000); } catch (InterruptedException ignored) { }
-            reply(ex, 200, "late");
-        });
-        server.start();
-        base = "http://127.0.0.1:" + server.getAddress().getPort();
+        server = new MiniHttpServer()
+                .route("/ok", 200, "Status: healthy")
+                .route("/error", 503, "Service down")
+                .redirect("/redirect", "/ok")
+                .slow("/slow", 3000);
+        base = server.baseUrl();
     }
 
     @After
-    public void stopServer() {
-        server.stop(0);
-    }
-
-    private static void reply(com.sun.net.httpserver.HttpExchange ex, int code, String body) throws java.io.IOException {
-        byte[] b = body.getBytes(StandardCharsets.UTF_8);
-        ex.sendResponseHeaders(code, b.length);
-        try (OutputStream os = ex.getResponseBody()) { os.write(b); }
+    public void stopServer() throws Exception {
+        server.close();
     }
 
     @Test
