@@ -2,8 +2,6 @@
 <resources>
     <!-- Brand -->
     <color name="brand">#2563EB</color>
-    <color name="brand_dark">#1D4ED8</color>
-    <color name="brand_light">#3B82F6</color>
     <color name="on_brand">#FFFFFF</color>
     <color name="brand_container">#DBEAFE</color>
     <color name="on_brand_container">#1E3A8A</color>
@@ -14,7 +12,6 @@
     <!-- Surfaces -->
     <color name="background">#F4F6FA</color>
     <color name="surface">#FFFFFF</color>
-    <color name="surface_variant">#EEF1F6</color>
     <color name="outline">#D6DCE6</color>
     <color name="text_primary">#0F172A</color>
     <color name="text_secondary">#5B6476</color>
@@ -24,7 +21,6 @@
     <color name="warning">#D97706</color>
     <color name="error">#DC2626</color>
     <color name="neutral">#64748B</color>
-    <color name="chart_track">#E5E9F0</color>
 
     <color name="ic_launcher_background">#1D4ED8</color>
 </resources>

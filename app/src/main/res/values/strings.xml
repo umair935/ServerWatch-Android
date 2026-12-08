@@ -11,8 +11,14 @@
     <string name="edit">Edit</string>
     <string name="clear">Clear</string>
     <string name="cd_back">Back</string>
-    <string name="days_fmt">%1$d days</string>
-    <string name="seconds_fmt">%1$d seconds</string>
+    <plurals name="days_fmt">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="seconds_fmt">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
     <string name="offline">You\'re offline. Connect to the internet and try again.</string>
     <string name="setting_unavailable">This setting isn\'t available on your phone</string>
     <string name="no_browser">No browser found</string>
@@ -109,7 +115,10 @@
     <string name="section_schedule">Schedule</string>
     <string name="check_interval">Check interval</string>
     <string name="timeout">Timeout</string>
-    <string name="every_minutes">Every %1$d minutes</string>
+    <plurals name="every_minutes">
+        <item quantity="one">Every minute</item>
+        <item quantity="other">Every %1$d minutes</item>
+    </plurals>
     <plurals name="every_hours">
         <item quantity="one">Every hour</item>
         <item quantity="other">Every %1$d hours</item>
@@ -155,7 +164,10 @@
     <string name="ssl_expires_on">Expires %1$s</string>
     <string name="response_time">Response time</string>
     <string name="chart_empty">Not enough data yet</string>
-    <string name="chart_cd">Response time chart for the last %1$d checks. Average %2$s, highest %3$s.</string>
+    <plurals name="chart_cd">
+        <item quantity="one">Response time chart for the last %1$d check. Average %2$s, highest %3$s.</item>
+        <item quantity="other">Response time chart for the last %1$d checks. Average %2$s, highest %3$s.</item>
+    </plurals>
     <string name="recent_checks">Recent checks</string>
     <string name="no_checks">No checks yet</string>
     <string name="recent_incidents">Recent incidents</string>

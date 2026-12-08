@@ -1,5 +1,6 @@
 package com.serverwatch.app.ui;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -10,7 +11,8 @@ import com.serverwatch.app.ui.auth.LoginActivity;
 import com.serverwatch.app.ui.main.MainActivity;
 import com.serverwatch.app.util.Prefs;
 
-/** Shows the splash screen and routes to Login or Home. */
+/** Shows the system splash screen (core-splashscreen API) and routes to Login or Home. */
+@SuppressLint("CustomSplashScreen")
 public class SplashActivity extends AppCompatActivity {
 
     @Override

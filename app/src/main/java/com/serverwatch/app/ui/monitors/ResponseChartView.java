@@ -33,6 +33,7 @@ public class ResponseChartView extends View {
     private final List<CheckResult> points = new ArrayList<>();
     private final float density;
     private final int brand;
+    private int shaderHeight = -1;
 
     public ResponseChartView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -61,9 +62,20 @@ public class ResponseChartView extends View {
         int n = 0;
         for (CheckResult c : points) if (c.up && c.responseMs >= 0) { max = Math.max(max, c.responseMs); sum += c.responseMs; n++; }
         setContentDescription(n == 0 ? getContext().getString(R.string.chart_empty)
-                : getContext().getString(R.string.chart_cd, points.size(), Formatters.responseTime(sum / n),
+                : getResources().getQuantityString(R.plurals.chart_cd, points.size(), points.size(), Formatters.responseTime(sum / n),
                 Formatters.responseTime(max)));
         invalidate();
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        if (h != shaderHeight) {
+            shaderHeight = h;
+            float top = getPaddingTop() + label.getTextSize() * 1.4f;
+            fill.setShader(new LinearGradient(0, top, 0, h - getPaddingBottom(),
+                    (brand & 0x00FFFFFF) | 0x40000000, brand & 0x00FFFFFF, Shader.TileMode.CLAMP));
+        }
     }
 
     @Override
@@ -115,8 +127,6 @@ public class ResponseChartView extends View {
         if (started) {
             area.lineTo(lastX, bottom);
             area.close();
-            fill.setShader(new LinearGradient(0, top, 0, bottom,
-                    (brand & 0x00FFFFFF) | 0x40000000, brand & 0x00FFFFFF, Shader.TileMode.CLAMP));
             canvas.drawPath(area, fill);
             canvas.drawPath(path, line);
         }

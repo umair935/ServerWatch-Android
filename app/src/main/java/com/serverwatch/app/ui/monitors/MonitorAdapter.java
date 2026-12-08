@@ -8,6 +8,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.serverwatch.app.R;
@@ -56,7 +57,7 @@ public class MonitorAdapter extends RecyclerView.Adapter<MonitorAdapter.VH> {
     public boolean isShownEmpty() { return shown.isEmpty(); }
 
     private void apply() {
-        shown.clear();
+        final List<Monitor> next = new ArrayList<>();
         for (Monitor m : all) {
             boolean match = query.isEmpty()
                     || m.name.toLowerCase(Locale.ROOT).contains(query)
@@ -68,9 +69,24 @@ public class MonitorAdapter extends RecyclerView.Adapter<MonitorAdapter.VH> {
                 case FILTER_PAUSED: pass = !m.active; break;
                 default: pass = true;
             }
-            if (match && pass) shown.add(m);
+            if (match && pass) next.add(m);
         }
-        notifyDataSetChanged();
+        final List<Monitor> old = new ArrayList<>(shown);
+        DiffUtil.DiffResult diff = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+            @Override public int getOldListSize() { return old.size(); }
+            @Override public int getNewListSize() { return next.size(); }
+            @Override public boolean areItemsTheSame(int o, int n) { return old.get(o).id == next.get(n).id; }
+            @Override public boolean areContentsTheSame(int o, int n) { return sameContent(old.get(o), next.get(n)); }
+        });
+        shown.clear();
+        shown.addAll(next);
+        diff.dispatchUpdatesTo(this);
+    }
+
+    private static boolean sameContent(Monitor a, Monitor b) {
+        return a.name.equals(b.name) && a.target().equals(b.target()) && a.active == b.active
+                && a.status == b.status && a.lastCheckedAt == b.lastCheckedAt
+                && a.lastResponseMs == b.lastResponseMs;
     }
 
     @NonNull

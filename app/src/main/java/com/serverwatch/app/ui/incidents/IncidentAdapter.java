@@ -9,6 +9,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.serverwatch.app.R;
@@ -49,13 +50,24 @@ public class IncidentAdapter extends RecyclerView.Adapter<IncidentAdapter.VH> {
     public boolean isShownEmpty() { return shown.isEmpty(); }
 
     private void apply() {
-        shown.clear();
+        final List<Incident> next = new ArrayList<>();
         for (Incident i : all) {
             if (mode == SHOW_ONGOING && !i.isOngoing()) continue;
             if (mode == SHOW_RESOLVED && i.isOngoing()) continue;
-            shown.add(i);
+            next.add(i);
         }
-        notifyDataSetChanged();
+        final List<Incident> old = new ArrayList<>(shown);
+        DiffUtil.DiffResult diff = DiffUtil.calculateDiff(new DiffUtil.Callback() {
+            @Override public int getOldListSize() { return old.size(); }
+            @Override public int getNewListSize() { return next.size(); }
+            @Override public boolean areItemsTheSame(int o, int n) { return old.get(o).id == next.get(n).id; }
+            @Override public boolean areContentsTheSame(int o, int n) {
+                return old.get(o).resolvedAt == next.get(n).resolvedAt;
+            }
+        });
+        shown.clear();
+        shown.addAll(next);
+        diff.dispatchUpdatesTo(this);
     }
 
     @NonNull

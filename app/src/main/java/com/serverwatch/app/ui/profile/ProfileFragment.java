@@ -145,7 +145,8 @@ public class ProfileFragment extends Fragment {
     public void onResume() {
         super.onResume();
         setSubtitle(rowTheme, getString(themeLabel(Prefs.getThemeMode(requireContext()))));
-        setSubtitle(rowRetention, getString(R.string.days_fmt, Prefs.getRetentionDays(requireContext())));
+        int days = Prefs.getRetentionDays(requireContext());
+        setSubtitle(rowRetention, getResources().getQuantityString(R.plurals.days_fmt, days, days));
     }
 
     // ---------- Rows ----------
@@ -212,7 +213,7 @@ public class ProfileFragment extends Fragment {
         String[] labels = new String[RETENTION_OPTIONS.length];
         int current = Prefs.getRetentionDays(requireContext()), checked = 1;
         for (int i = 0; i < RETENTION_OPTIONS.length; i++) {
-            labels[i] = getString(R.string.days_fmt, RETENTION_OPTIONS[i]);
+            labels[i] = getResources().getQuantityString(R.plurals.days_fmt, RETENTION_OPTIONS[i], RETENTION_OPTIONS[i]);
             if (RETENTION_OPTIONS[i] == current) checked = i;
         }
         new MaterialAlertDialogBuilder(requireContext())
