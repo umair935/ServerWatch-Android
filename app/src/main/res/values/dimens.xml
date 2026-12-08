@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="space_4">4dp</dimen>
+    <dimen name="space_8">8dp</dimen>
+    <dimen name="space_12">12dp</dimen>
+    <dimen name="space_16">16dp</dimen>
+    <dimen name="space_24">24dp</dimen>
+    <dimen name="card_radius">20dp</dimen>
+    <dimen name="icon_badge">44dp</dimen>
+    <dimen name="color_swatch">40dp</dimen>
+    <dimen name="fab_clearance">96dp</dimen>
+</resources>
