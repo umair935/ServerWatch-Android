@@ -1,5 +1,7 @@
 # ServerWatch – Uptime Monitor for Android
 
+[![Android CI](https://github.com/umair935/ServerWatch-Android/actions/workflows/android.yml/badge.svg)](https://github.com/umair935/ServerWatch-Android/actions/workflows/android.yml)
+
 **Know the moment your website, API or server goes down.**
 ServerWatch checks your services on a schedule, alerts you when they go down or come back, warns before SSL certificates expire, and keeps uptime statistics and incident history — all on your phone, with no backend and no subscription.
 
@@ -40,6 +42,9 @@ app/src/main/java/com/serverwatch/app/
 ├── ui/profile/                Settings (ProfileFragment), PrivacyPolicyActivity
 └── util/                      UrlUtils, Formatters, CsvBuilder, PasswordUtils, Validator, Prefs …
 ```
+
+## Download the APK (no Android Studio needed)
+Every push is built and tested by GitHub Actions. Open the latest successful run under **Actions → Android CI**, download **ServerWatch-debug-apk**, unzip it and install the `.apk` on your phone (allow "Install unknown apps").
 
 ## Run it
 1. Android Studio → **File → New → Project from Version Control** → `https://github.com/umair935/ServerWatch-Android.git`
