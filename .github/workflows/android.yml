@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Create a GitHub Release with the APK (e.g. v1.0.0). Leave empty for a normal build.'
+        description: 'Release tag, for example v1.0.0. Leave empty for a normal build.'
         required: false
         default: ''
 
@@ -115,4 +115,4 @@ jobs:
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
             --title "ServerWatch ${TAG}" \
-            --notes "Install: download ServerWatch-${TAG}.apk on your Android phone (Android 8.0+), open it and allow 'Install unknown apps'. This is a debug-signed build for testing; the Play Store version is built with your own release key (see PLAY_STORE_GUIDE.md)."
+            --notes "Install: download ServerWatch-${TAG}.apk on your Android phone (Android 8.0+), open it and allow 'Install unknown apps'. This is a debug-signed build for testing."

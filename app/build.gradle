@@ -14,7 +14,7 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId "com.serverwatch.app"   // change to something unique, e.g. com.yourname.serverwatch
+        applicationId "com.serverwatch.app"
         minSdk 26
         targetSdk 36
         versionCode 1

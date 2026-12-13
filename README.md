@@ -1,57 +1,61 @@
-# ServerWatch – Uptime Monitor for Android
+# ServerWatch
+
+An Android app that checks your websites, APIs and servers on a schedule and notifies you when one goes down, when it comes back, and before its SSL certificate expires. Everything runs on the phone: no backend and no account on any server.
 
 [![Android CI](https://github.com/umair935/ServerWatch-Android/actions/workflows/android.yml/badge.svg)](https://github.com/umair935/ServerWatch-Android/actions/workflows/android.yml)
+![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat&logo=openjdk&logoColor=white)
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat&logo=android&logoColor=white)
+![Room](https://img.shields.io/badge/Room-SQLite-003B57?style=flat&logo=sqlite&logoColor=white)
 
-**Know the moment your website, API or server goes down.**
-ServerWatch checks your services on a schedule, alerts you when they go down or come back, warns before SSL certificates expire, and keeps uptime statistics and incident history — all on your phone, with no backend and no subscription.
-
-Built with **Java · XML · Room (SQLite) · WorkManager** in Android Studio.
-
-![Feature graphic](store/feature_graphic_1024x500.png)
+<p align="center"><img src="store/feature_graphic_1024x500.png" alt="ServerWatch" width="640"></p>
 
 ## Features
-| Area | What it does |
-|---|---|
-| Monitors | Website (HTTP 2xx/3xx), **Keyword** (page must contain text) and **TCP port** checks; interval 15 min – 24 h; timeout 5–30 s |
-| Background checks | WorkManager periodic work (15 min), network constraint, skips checks while offline, survives reboots |
-| Alerts | Down alert with reason, Recovered alert with downtime, **SSL expiry warning** (≤14 days), failures confirmed by a retry |
-| Dashboard | Overall status, Up/Down/Paused counts, 24-hour uptime, average response, "Check all now" |
-| Monitor detail | Status and duration, uptime 24h/7d/30d, SSL certificate expiry, response-time chart, recent checks and incidents, Check now, Pause, Open |
-| Incidents | Full outage history with start time, duration and cause; filter Ongoing / Resolved |
-| Data | CSV export (Storage Access Framework), retention 7/30/90 days, clear history |
-| Accounts | Local register/login with salted PBKDF2-SHA256 hashes, edit profile, change password, delete account |
-| Quality | Material 3, dark mode, edge-to-edge (Android 15+), validation, accessibility labels, R8 shrinking |
-| Tests | 23 JUnit tests, including real HTTP/TCP checks against a local test server |
 
-## Tech
-- **minSdk 26 (Android 8.0) · targetSdk 36 (Android 16)**
-- Room tables: `users`, `monitors`, `checks`, `incidents`
-- `MonitorChecker` uses `HttpURLConnection` / `Socket` and reads the HTTPS certificate expiry
+- Three kinds of checks: a website (any 2xx or 3xx counts as up), a keyword that must appear on the page, and an open TCP port
+- Check interval from 15 minutes to 24 hours and a timeout from 5 to 30 seconds per monitor
+- Background checks with WorkManager; they skip while the phone is offline and continue after a reboot
+- A failure is retried once before it counts, so a single dropped request does not send an alert
+- Down alerts with the reason, recovery alerts with how long it was down, and a warning 14 days before an HTTPS certificate expires
+- Dashboard with up, down and paused counts, 24-hour uptime and average response time
+- Monitor detail with uptime for 24 hours, 7 days and 30 days, a response-time chart, recent checks and incidents
+- Incident history with start time, duration and cause
+- CSV export through the system file picker, and history kept for 7, 30 or 90 days
+- Local accounts with salted PBKDF2-SHA256 password hashes
+- Material 3 with dark mode
+
+## How it works
+
+`CheckWorker` runs every 15 minutes and asks `MonitorRepository` which monitors are due. `MonitorChecker` does the actual check with `HttpURLConnection` or a plain `Socket`, and for HTTPS it reads the certificate expiry date from the connection. Results, incidents and monitors are stored in Room in four tables: `users`, `monitors`, `checks` and `incidents`.
+
+Uptime is calculated from the stored checks, and 9,999 successful checks out of 10,000 show as 99.99%, not 100%.
+
+## Tests
+
+23 JUnit tests in `app/src/test`. The checker tests run real HTTP and TCP checks against a small server started inside the test.
+
+```bash
+./gradlew testDebugUnitTest
+```
 
 ## Project structure
+
 ```
 app/src/main/java/com/serverwatch/app/
-├── ServerWatchApp.java        Application: theme, channels, schedule background work
-├── data/                      Entities, DAOs, AppDatabase, UptimeStats
-├── monitor/                   MonitorChecker, MonitorRepository, CheckWorker, WorkScheduler, NotificationHelper
-├── ui/auth/                   Login, Register
-├── ui/main/                   MainActivity (bottom navigation)
-├── ui/dashboard/              DashboardFragment
-├── ui/monitors/               MonitorsFragment, AddEditMonitorActivity, MonitorDetailActivity, ResponseChartView
-├── ui/incidents/              IncidentsFragment
-├── ui/profile/                Settings (ProfileFragment), PrivacyPolicyActivity
-└── util/                      UrlUtils, Formatters, CsvBuilder, PasswordUtils, Validator, Prefs …
+  ServerWatchApp.java   theme, notification channels, schedules the background work
+  data/                 Room entities, DAOs, database, uptime statistics
+  monitor/              MonitorChecker, MonitorRepository, CheckWorker, notifications
+  ui/                   login, dashboard, monitors, incidents, settings
+  util/                 URL checks, formatting, CSV export, password hashing, validation
 ```
 
-## Download the APK (no Android Studio needed)
-Every push is built and tested by GitHub Actions. Go to **[Releases](https://github.com/umair935/ServerWatch-Android/releases/latest)**, download `ServerWatch-v1.0.0.apk` on your Android phone (8.0+), open it and allow "Install unknown apps".
+## Getting started
 
-## Run it
-1. Android Studio → **File → New → Project from Version Control** → `https://github.com/umair935/ServerWatch-Android.git`
-2. Wait for Gradle sync → press **Run ▶** (emulator or phone with USB debugging).
-3. Unit tests: right-click `app/src/test` → **Run Tests** (or `gradlew test`).
+Open the project in Android Studio, wait for the Gradle sync and run it on a phone or emulator with Android 8.0 or newer.
 
-## Publish it
-See **[PLAY_STORE_GUIDE.md](PLAY_STORE_GUIDE.md)**. Icon, feature graphic, listing text and privacy policy are in `store/`.
+A debug APK is built by GitHub Actions on every push. It is attached to the run as an artifact, and to a GitHub Release when a version tag is pushed.
 
-> Only monitor services you own or are allowed to monitor.
+Only monitor services you own or are allowed to check.
+
+## License
+
+MIT
