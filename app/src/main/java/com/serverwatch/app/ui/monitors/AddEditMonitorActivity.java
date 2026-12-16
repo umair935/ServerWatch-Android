@@ -5,7 +5,6 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.google.android.material.appbar.MaterialToolbar;
@@ -24,6 +23,7 @@ import com.serverwatch.app.monitor.CheckOutcome;
 import com.serverwatch.app.monitor.MonitorChecker;
 import com.serverwatch.app.monitor.MonitorRepository;
 import com.serverwatch.app.monitor.NetworkUtils;
+import com.serverwatch.app.ui.lock.SecureActivity;
 import com.serverwatch.app.util.AppExecutors;
 import com.serverwatch.app.util.Formatters;
 import com.serverwatch.app.util.Prefs;
@@ -32,16 +32,16 @@ import com.serverwatch.app.util.UrlUtils;
 import com.serverwatch.app.util.Validator;
 
 /** Create or edit a monitor, with a "Test connection" button. */
-public class AddEditMonitorActivity extends AppCompatActivity {
+public class AddEditMonitorActivity extends SecureActivity {
 
     public static final String EXTRA_ID = "monitor_id";
 
     static final int[] INTERVALS = {15, 30, 60, 180, 360, 720, 1440};
     static final int[] TIMEOUTS = {5, 10, 20, 30};
 
-    private TextInputLayout tilName, tilUrl, tilKeyword, tilHost, tilPort;
+    private TextInputLayout tilName, tilUrl, tilKeyword, tilHost, tilPort, tilGroup;
     private TextInputEditText etName, etUrl, etKeyword, etHost, etPort;
-    private MaterialAutoCompleteTextView actvInterval, actvTimeout;
+    private MaterialAutoCompleteTextView actvInterval, actvTimeout, actvGroup;
     private MaterialButtonToggleGroup toggleType;
     private MaterialSwitch switchNotify, switchActive;
     private View urlGroup, portGroup;
@@ -103,6 +103,15 @@ public class AddEditMonitorActivity extends AppCompatActivity {
             }
         }
         renderType();
+
+        // Suggest existing groups while typing.
+        final long userId = Prefs.getUserId(this);
+        AppExecutors.io(() -> {
+            java.util.List<String> groups = AppDatabase.get(this).monitorDao().getGroups(userId);
+            AppExecutors.main(() -> {
+                if (!isFinishing()) actvGroup.setSimpleItems(groups.toArray(new String[0]));
+            });
+        });
     }
 
     @Override
@@ -117,6 +126,8 @@ public class AddEditMonitorActivity extends AppCompatActivity {
         tilKeyword = findViewById(R.id.tilKeyword);
         tilHost = findViewById(R.id.tilHost);
         tilPort = findViewById(R.id.tilPort);
+        tilGroup = findViewById(R.id.tilGroup);
+        actvGroup = findViewById(R.id.actvGroup);
         etName = findViewById(R.id.etName);
         etUrl = findViewById(R.id.etUrl);
         etKeyword = findViewById(R.id.etKeyword);
@@ -156,6 +167,7 @@ public class AddEditMonitorActivity extends AppCompatActivity {
 
     private void populate(Monitor m) {
         etName.setText(m.name);
+        actvGroup.setText(m.groupName, false);
         toggleType.check(m.type == Monitor.TYPE_KEYWORD ? R.id.btnTypeKeyword
                 : m.type == Monitor.TYPE_PORT ? R.id.btnTypePort : R.id.btnTypeHttp);
         etUrl.setText(m.url);
@@ -187,8 +199,10 @@ public class AddEditMonitorActivity extends AppCompatActivity {
         tilKeyword.setError(null);
         tilHost.setError(null);
         tilPort.setError(null);
+        tilGroup.setError(null);
 
         int type = selectedType();
+        String group = actvGroup.getText() == null ? "" : actvGroup.getText().toString().trim();
         String name = UiUtils.text(etName);
         String url = UrlUtils.normalizeUrl(UiUtils.text(etUrl));
         String keyword = UiUtils.text(etKeyword);
@@ -218,6 +232,10 @@ public class AddEditMonitorActivity extends AppCompatActivity {
                 if (firstError == null) firstError = tilPort;
             }
         }
+        if (group.length() > 30) {
+            tilGroup.setError(getString(R.string.err_group));
+            if (firstError == null) firstError = tilGroup;
+        }
         if (firstError != null) {
             firstError.requestFocus();
             return null;
@@ -234,6 +252,7 @@ public class AddEditMonitorActivity extends AppCompatActivity {
         m.timeoutSec = TIMEOUTS[selectedIndex(actvTimeout, timeoutLabels, 1)];
         m.notify = switchNotify.isChecked();
         m.active = switchActive.isChecked();
+        m.groupName = group.isEmpty() ? null : group;
         if (type != Monitor.TYPE_PORT) etUrl.setText(url); // show the normalised URL
         return m;
     }
@@ -294,6 +313,7 @@ public class AddEditMonitorActivity extends AppCompatActivity {
             m.timeoutSec = form.timeoutSec;
             m.notify = form.notify;
             m.active = form.active;
+            m.groupName = form.groupName;
             if (targetChanged) {
                 m.sslExpiresAt = 0;
                 m.sslWarnedAt = 0;
@@ -303,6 +323,11 @@ public class AddEditMonitorActivity extends AppCompatActivity {
         final android.content.Context app = getApplicationContext();
         AppExecutors.io(() -> {
             AppDatabase db = AppDatabase.get(app);
+            if (isNew && db.monitorDao().count(m.userId) >= Monitor.MAX_MONITORS) {
+                AppExecutors.main(() -> Toast.makeText(app,
+                        getString(R.string.err_max_monitors, Monitor.MAX_MONITORS), Toast.LENGTH_LONG).show());
+                return;
+            }
             if (isNew) m.id = db.monitorDao().insert(m);
             else db.monitorDao().update(m);
             // Run the first check right away so the user sees a status immediately.

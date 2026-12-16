@@ -40,7 +40,7 @@
                 android:layout_marginTop="4dp"
                 android:text="@string/create_account_subtitle"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="@color/text_secondary" />
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilName"
@@ -140,7 +140,7 @@
                     android:paddingStart="4dp"
                     android:paddingEnd="4dp"
                     android:text="@string/privacy_policy_link"
-                    android:textColor="@color/brand"
+                    android:textColor="?attr/colorPrimary"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -174,7 +174,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/have_account"
-                    android:textColor="@color/text_secondary" />
+                    android:textColor="?attr/colorOnSurfaceVariant" />
 
                 <TextView
                     android:id="@+id/tvGoLogin"
@@ -185,7 +185,7 @@
                     android:paddingStart="6dp"
                     android:paddingEnd="6dp"
                     android:text="@string/login"
-                    android:textColor="@color/brand"
+                    android:textColor="?attr/colorPrimary"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>

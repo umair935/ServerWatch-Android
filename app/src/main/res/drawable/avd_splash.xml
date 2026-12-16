@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ splash: the heartbeat line draws itself while the logo gently scales in. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_splash">
+    <target
+        android:name="pulse"
+        android:animation="@animator/splash_pulse_draw" />
+    <target
+        android:name="art"
+        android:animation="@animator/splash_pop" />
+</animated-vector>

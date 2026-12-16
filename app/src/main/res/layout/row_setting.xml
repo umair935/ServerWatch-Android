@@ -21,7 +21,7 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:importantForAccessibility="no"
-        app:tint="@color/brand"
+        app:tint="?attr/colorPrimary"
         tools:src="@drawable/ic_edit" />
 
     <LinearLayout
@@ -43,7 +43,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone"
             tools:text="Subtitle"
             tools:visibility="visible" />
@@ -54,5 +54,5 @@
         android:layout_height="20dp"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_chevron_right"
-        app:tint="@color/text_secondary" />
+        app:tint="?attr/colorOnSurfaceVariant" />
 </LinearLayout>

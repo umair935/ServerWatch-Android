@@ -151,7 +151,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/uptime_24h"
                             android:textAppearance="?attr/textAppearanceLabelSmall"
-                            android:textColor="@color/text_secondary" />
+                            android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -173,7 +173,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/uptime_7d"
                             android:textAppearance="?attr/textAppearanceLabelSmall"
-                            android:textColor="@color/text_secondary" />
+                            android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -195,7 +195,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/uptime_30d"
                             android:textAppearance="?attr/textAppearanceLabelSmall"
-                            android:textColor="@color/text_secondary" />
+                            android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -217,7 +217,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/avg_24h"
                             android:textAppearance="?attr/textAppearanceLabelSmall"
-                            android:textColor="@color/text_secondary" />
+                            android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -257,7 +257,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/ssl_certificate"
                             android:textAppearance="?attr/textAppearanceLabelMedium"
-                            android:textColor="@color/text_secondary" />
+                            android:textColor="?attr/colorOnSurfaceVariant" />
 
                         <TextView
                             android:id="@+id/tvSsl"
@@ -272,8 +272,71 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textAppearance="?attr/textAppearanceBodySmall"
-                            android:textColor="@color/text_secondary"
+                            android:textColor="?attr/colorOnSurfaceVariant"
                             tools:text="Expires Feb 1, 2027" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- 30-day uptime bars -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/last_30_days"
+                            android:textAppearance="@style/TextAppearance.ServerWatch.Section" />
+
+                        <TextView
+                            android:id="@+id/tvBarsSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceLabelLarge"
+                            android:textColor="?attr/colorOnSurfaceVariant"
+                            tools:text="99.93% uptime" />
+                    </LinearLayout>
+
+                    <com.serverwatch.app.ui.monitors.UptimeBarsView
+                        android:id="@+id/uptimeBars"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:layout_marginTop="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/days_ago_30"
+                            android:textAppearance="?attr/textAppearanceLabelSmall"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/today"
+                            android:textAppearance="?attr/textAppearanceLabelSmall"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -290,11 +353,48 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/response_time"
-                        android:textAppearance="@style/TextAppearance.ServerWatch.Section" />
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/response_time"
+                            android:textAppearance="@style/TextAppearance.ServerWatch.Section" />
+
+                        <com.google.android.material.button.MaterialButtonToggleGroup
+                            android:id="@+id/toggleRange"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:selectionRequired="true"
+                            app:singleSelection="true">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnRange24h"
+                                style="@style/Widget.ServerWatch.RangeButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/range_24h" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnRange7d"
+                                style="@style/Widget.ServerWatch.RangeButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/range_7d" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnRange30d"
+                                style="@style/Widget.ServerWatch.RangeButton"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/range_30d" />
+                        </com.google.android.material.button.MaterialButtonToggleGroup>
+                    </LinearLayout>
 
                     <com.serverwatch.app.ui.monitors.ResponseChartView
                         android:id="@+id/chart"
@@ -321,7 +421,7 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="@string/no_checks"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
 
             <LinearLayout
@@ -347,7 +447,7 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
                 android:text="@string/no_incidents_monitor"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
 
             <LinearLayout

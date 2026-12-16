@@ -68,7 +68,7 @@
                 android:layout_width="96dp"
                 android:layout_height="96dp"
                 android:background="@drawable/bg_circle"
-                android:backgroundTint="@color/brand_container">
+                android:backgroundTint="?attr/colorPrimaryContainer">
 
                 <ImageView
                     android:layout_width="48dp"
@@ -76,7 +76,7 @@
                     android:layout_gravity="center"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_check"
-                    app:tint="@color/brand" />
+                    app:tint="?attr/colorPrimary" />
             </FrameLayout>
 
             <TextView
@@ -94,7 +94,7 @@
                 android:layout_marginTop="6dp"
                 android:gravity="center"
                 android:textAppearance="?attr/textAppearanceBodyMedium"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 tools:text="Outages will appear here." />
         </LinearLayout>
     </FrameLayout>

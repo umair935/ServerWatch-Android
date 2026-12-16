@@ -86,12 +86,34 @@
                         android:text="@string/status_paused" />
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
+
+            <HorizontalScrollView
+                android:id="@+id/groupScroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroups"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="4dp"
+                    app:selectionRequired="true"
+                    app:singleLine="true"
+                    app:singleSelection="true" />
+            </HorizontalScrollView>
         </LinearLayout>
 
-        <FrameLayout
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/refresh"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycler"
@@ -101,6 +123,7 @@
                 android:paddingStart="@dimen/screen_padding"
                 android:paddingTop="4dp"
                 android:paddingEnd="@dimen/screen_padding"
+                android:layoutAnimation="@anim/layout_fall_down"
                 android:paddingBottom="@dimen/fab_clearance"
                 tools:listitem="@layout/item_monitor" />
 
@@ -117,7 +140,7 @@
                     android:layout_width="96dp"
                     android:layout_height="96dp"
                     android:background="@drawable/bg_circle"
-                    android:backgroundTint="@color/brand_container">
+                    android:backgroundTint="?attr/colorPrimaryContainer">
 
                     <ImageView
                         android:layout_width="48dp"
@@ -125,7 +148,7 @@
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_dns"
-                        app:tint="@color/brand" />
+                        app:tint="?attr/colorPrimary" />
                 </FrameLayout>
 
                 <TextView
@@ -144,10 +167,11 @@
                     android:layout_marginTop="6dp"
                     android:gravity="center"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="@color/text_secondary"
+                    android:textColor="?attr/colorOnSurfaceVariant"
                     tools:text="Tap Add monitor to get started." />
             </LinearLayout>
         </FrameLayout>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton

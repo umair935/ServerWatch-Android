@@ -143,6 +143,14 @@
                 <include
                     android:id="@+id/rowTheme"
                     layout="@layout/row_setting" />
+
+                <include
+                    android:id="@+id/rowDynamic"
+                    layout="@layout/row_setting_switch" />
+
+                <include
+                    android:id="@+id/rowAppLock"
+                    layout="@layout/row_setting_switch" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

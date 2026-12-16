@@ -25,6 +25,6 @@
             android:layout_height="wrap_content"
             android:text="@string/down"
             android:textAppearance="?attr/textAppearanceLabelMedium"
-            android:textColor="@color/text_secondary" />
+            android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

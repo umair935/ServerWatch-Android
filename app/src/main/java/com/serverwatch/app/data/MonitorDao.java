@@ -38,6 +38,17 @@ public interface MonitorDao {
     @Query("SELECT * FROM monitors WHERE userId = :userId AND active = 1")
     List<Monitor> getActive(long userId);
 
+    @Query("SELECT COUNT(*) FROM monitors WHERE userId = :userId")
+    int count(long userId);
+
+    @Query("SELECT DISTINCT groupName FROM monitors WHERE userId = :userId AND groupName IS NOT NULL "
+            + "AND TRIM(groupName) != '' ORDER BY groupName COLLATE NOCASE")
+    List<String> getGroups(long userId);
+
+    @Query("SELECT DISTINCT groupName FROM monitors WHERE userId = :userId AND groupName IS NOT NULL "
+            + "AND TRIM(groupName) != '' ORDER BY groupName COLLATE NOCASE")
+    LiveData<List<String>> observeGroups(long userId);
+
     @Query("DELETE FROM monitors WHERE userId = :userId")
     void deleteAllForUser(long userId);
 }

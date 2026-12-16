@@ -54,6 +54,26 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilGroup"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:hint="@string/group_hint"
+                app:endIconMode="dropdown_menu"
+                app:helperText="@string/group_helper"
+                app:startIconDrawable="@drawable/ic_label">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/actvGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="0"
+                    android:inputType="textCapWords"
+                    android:maxLength="30" />
+            </com.google.android.material.textfield.TextInputLayout>
+
             <com.google.android.material.button.MaterialButtonToggleGroup
                 android:id="@+id/toggleType"
                 android:layout_width="match_parent"
@@ -93,7 +113,7 @@
                 android:layout_marginTop="6dp"
                 android:text="@string/type_help"
                 android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="@color/text_secondary" />
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
             <LinearLayout
                 android:id="@+id/urlGroup"
@@ -264,7 +284,7 @@
                 android:layout_marginTop="6dp"
                 android:text="@string/interval_note"
                 android:textAppearance="?attr/textAppearanceBodySmall"
-                android:textColor="@color/text_secondary" />
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
             <!-- Alerts -->
             <TextView
@@ -298,7 +318,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/notify_me_sub"
                         android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="@color/text_secondary" />
+                        android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
 
                 <com.google.android.material.materialswitch.MaterialSwitch
@@ -333,7 +353,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/monitoring_active_sub"
                         android:textAppearance="?attr/textAppearanceBodySmall"
-                        android:textColor="@color/text_secondary" />
+                        android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
 
                 <com.google.android.material.materialswitch.MaterialSwitch

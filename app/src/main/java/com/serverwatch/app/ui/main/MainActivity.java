@@ -5,27 +5,32 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Window;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.transition.MaterialFadeThrough;
+import com.google.android.material.transition.platform.MaterialContainerTransformSharedElementCallback;
 import com.serverwatch.app.R;
+import com.serverwatch.app.data.AppDatabase;
 import com.serverwatch.app.monitor.WorkScheduler;
 import com.serverwatch.app.ui.auth.LoginActivity;
 import com.serverwatch.app.ui.dashboard.DashboardFragment;
 import com.serverwatch.app.ui.incidents.IncidentsFragment;
+import com.serverwatch.app.ui.lock.SecureActivity;
 import com.serverwatch.app.ui.monitors.MonitorsFragment;
 import com.serverwatch.app.ui.profile.ProfileFragment;
 import com.serverwatch.app.util.Prefs;
 import com.serverwatch.app.util.UiUtils;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends SecureActivity {
 
     private MaterialToolbar toolbar;
     private BottomNavigationView nav;
@@ -39,6 +44,10 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Container transform: monitor cards grow into the detail screen.
+        getWindow().requestFeature(Window.FEATURE_ACTIVITY_TRANSITIONS);
+        setExitSharedElementCallback(new MaterialContainerTransformSharedElementCallback());
+        getWindow().setSharedElementsUseOverlay(false);
         super.onCreate(savedInstanceState);
         if (!Prefs.isLoggedIn(this)) {
             startActivity(new Intent(this, LoginActivity.class));
@@ -59,6 +68,15 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) nav.setSelectedItemId(R.id.nav_dashboard);
         else toolbar.setTitle(titleFor(nav.getSelectedItemId()));
 
+        // Live badge with the number of ongoing outages.
+        AppDatabase.get(this).incidentDao().observeOngoingCount(Prefs.getUserId(this)).observe(this, n -> {
+            BadgeDrawable badge = nav.getOrCreateBadge(R.id.nav_incidents);
+            int count = n == null ? 0 : n;
+            badge.setVisible(count > 0);
+            badge.setNumber(count);
+            badge.setBackgroundColor(ContextCompat.getColor(this, R.color.error));
+        });
+
         WorkScheduler.schedule(this);
         maybeAskNotificationPermission();
     }
@@ -69,6 +87,11 @@ public class MainActivity extends AppCompatActivity {
         else if (id == R.id.nav_incidents) f = new IncidentsFragment();
         else if (id == R.id.nav_settings) f = new ProfileFragment();
         else f = new DashboardFragment();
+
+        f.setEnterTransition(new MaterialFadeThrough());
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.container);
+        if (current != null) current.setExitTransition(new MaterialFadeThrough());
+
         getSupportFragmentManager().beginTransaction()
                 .setReorderingAllowed(true)
                 .replace(R.id.container, f)
@@ -83,7 +106,7 @@ public class MainActivity extends AppCompatActivity {
         return R.string.app_name;
     }
 
-    /** Lets fragments switch tabs, e.g. "View all" on the dashboard. */
+    /** Lets fragments switch tabs. */
     public void selectTab(int id) {
         nav.setSelectedItemId(id);
     }

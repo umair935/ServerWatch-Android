@@ -36,7 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceBodySmall"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/colorOnSurfaceVariant"
             tools:text="Dec 9, 2026, 10:32 PM" />
     </LinearLayout>
 
@@ -46,6 +46,6 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:textAppearance="?attr/textAppearanceLabelLarge"
-        android:textColor="@color/text_secondary"
+        android:textColor="?attr/colorOnSurfaceVariant"
         tools:text="245 ms" />
 </LinearLayout>

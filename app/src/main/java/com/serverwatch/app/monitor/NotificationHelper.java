@@ -28,7 +28,7 @@ public final class NotificationHelper {
     public static final String CHANNEL_DOWN = "monitor_down";
     public static final String CHANNEL_UP = "monitor_recovered";
     public static final String CHANNEL_SSL = "ssl_expiry";
-    private static final String TAG_STATUS = "status";
+    static final String TAG_STATUS = "status";
     private static final String TAG_SSL = "ssl";
 
     private NotificationHelper() { }
@@ -66,14 +66,14 @@ public final class NotificationHelper {
         post(c, CHANNEL_DOWN, TAG_STATUS, m, R.color.error,
                 c.getString(R.string.notif_down_title, m.name),
                 c.getString(R.string.notif_down_text, reason, TimeUtils.formatTime(c, System.currentTimeMillis())),
-                NotificationCompat.PRIORITY_HIGH);
+                NotificationCompat.PRIORITY_HIGH, true);
     }
 
     public static void showRecovered(Context c, Monitor m, long downtimeMs) {
         post(c, CHANNEL_UP, TAG_STATUS, m, R.color.success,
                 c.getString(R.string.notif_up_title, m.name),
                 c.getString(R.string.notif_up_text, Formatters.duration(downtimeMs)),
-                NotificationCompat.PRIORITY_DEFAULT);
+                NotificationCompat.PRIORITY_DEFAULT, false);
     }
 
     public static void showSslWarning(Context c, Monitor m) {
@@ -83,7 +83,7 @@ public final class NotificationHelper {
                 : c.getResources().getQuantityString(R.plurals.notif_ssl_text, (int) days, (int) days,
                 TimeUtils.formatDate(m.sslExpiresAt));
         post(c, CHANNEL_SSL, TAG_SSL, m, R.color.warning,
-                c.getString(R.string.notif_ssl_title, m.name), text, NotificationCompat.PRIORITY_DEFAULT);
+                c.getString(R.string.notif_ssl_title, m.name), text, NotificationCompat.PRIORITY_DEFAULT, false);
     }
 
     public static void cancelFor(Context c, long monitorId) {
@@ -94,7 +94,7 @@ public final class NotificationHelper {
 
     @SuppressLint("MissingPermission") // checked in canNotify()
     private static void post(Context c, String channel, String tag, Monitor m, @ColorRes int color,
-                             String title, String text, int priority) {
+                             String title, String text, int priority, boolean checkAgainAction) {
         if (!Prefs.alertsEnabled(c) || !canNotify(c)) return;
 
         Intent main = new Intent(c, MainActivity.class);
@@ -113,6 +113,10 @@ public final class NotificationHelper {
                 .setCategory(NotificationCompat.CATEGORY_STATUS)
                 .setAutoCancel(true)
                 .setContentIntent(pi);
+        if (checkAgainAction) {
+            b.addAction(R.drawable.ic_refresh, c.getString(R.string.check_again),
+                    AlertActionReceiver.checkAgain(c, m.id));
+        }
         NotificationManagerCompat.from(c).notify(tag, (int) m.id, b.build());
     }
 }

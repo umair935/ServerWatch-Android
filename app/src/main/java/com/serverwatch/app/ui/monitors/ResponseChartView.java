@@ -13,6 +13,8 @@ import android.view.View;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.color.MaterialColors;
+
 import com.serverwatch.app.R;
 import com.serverwatch.app.data.CheckResult;
 import com.serverwatch.app.util.Formatters;
@@ -38,7 +40,9 @@ public class ResponseChartView extends View {
     public ResponseChartView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
         density = getResources().getDisplayMetrics().density;
-        brand = ContextCompat.getColor(context, R.color.brand);
+        // Material You: follow the theme's primary colour (wallpaper-based on Android 12+).
+        brand = MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary,
+                ContextCompat.getColor(context, R.color.brand));
         line.setColor(brand);
         line.setStyle(Paint.Style.STROKE);
         line.setStrokeWidth(2.2f * density);
@@ -52,11 +56,32 @@ public class ResponseChartView extends View {
         label.setTextSize(11 * getResources().getDisplayMetrics().scaledDensity);
     }
 
-    /** @param newestFirst checks as returned by the DAO (newest first). */
+    private static final int MAX_POINTS = 90;
+
+    /**
+     * @param newestFirst checks as returned by the DAO (newest first). Long ranges are averaged
+     *                    into at most {@link #MAX_POINTS} points; a bucket with any failure is shown as down.
+     */
     public void setData(List<CheckResult> newestFirst) {
         points.clear();
-        if (newestFirst != null) {
-            for (int i = newestFirst.size() - 1; i >= 0; i--) points.add(newestFirst.get(i));
+        if (newestFirst != null && !newestFirst.isEmpty()) {
+            int n = newestFirst.size();
+            int bucket = (int) Math.ceil(n / (double) MAX_POINTS);
+            for (int end = n; end > 0; end -= bucket) {
+                int start = Math.max(0, end - bucket);
+                long sum = 0;
+                int ok = 0;
+                boolean anyDown = false;
+                for (int i = start; i < end; i++) {
+                    CheckResult c = newestFirst.get(i);
+                    if (c.up && c.responseMs >= 0) { sum += c.responseMs; ok++; }
+                    if (!c.up) anyDown = true;
+                }
+                CheckResult p = new CheckResult();
+                p.up = !anyDown && ok > 0;
+                p.responseMs = ok > 0 ? sum / ok : -1;
+                points.add(p);
+            }
         }
         long max = 0, sum = 0;
         int n = 0;

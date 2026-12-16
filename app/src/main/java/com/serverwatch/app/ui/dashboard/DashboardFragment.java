@@ -1,54 +1,56 @@
 package com.serverwatch.app.ui.dashboard;
 
+import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
-import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.serverwatch.app.R;
 import com.serverwatch.app.data.AppDatabase;
 import com.serverwatch.app.data.Monitor;
 import com.serverwatch.app.data.UptimeStats;
-import com.serverwatch.app.monitor.MonitorRepository;
 import com.serverwatch.app.monitor.NetworkUtils;
 import com.serverwatch.app.monitor.NotificationHelper;
 import com.serverwatch.app.ui.monitors.AddEditMonitorActivity;
+import com.serverwatch.app.ui.monitors.CheckRunner;
 import com.serverwatch.app.ui.monitors.MonitorAdapter;
 import com.serverwatch.app.ui.monitors.MonitorDetailActivity;
-import com.serverwatch.app.util.AppExecutors;
 import com.serverwatch.app.util.Formatters;
 import com.serverwatch.app.util.Prefs;
+import com.serverwatch.app.util.ReportBuilder;
 import com.serverwatch.app.util.TimeUtils;
-import com.serverwatch.app.util.UiUtils;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
 
-/** Overall health: how many monitors are up/down, 24-hour uptime and the full list. */
+/** Overall health: status header, animated counters, 24-hour stats and the monitor list. */
 public class DashboardFragment extends Fragment {
 
     private final List<Monitor> monitors = new ArrayList<>();
 
+    private SwipeRefreshLayout refresh;
     private View header, emptyView, notifCard, listCard;
     private TextView tvHeadline, tvSubline, tvUp, tvDown, tvPaused, tvUptime, tvAvg, tvChecks;
     private MaterialButton btnCheckAll;
-    private LinearProgressIndicator progress;
     private MonitorAdapter adapter;
+    private int lastHeader;
 
     @Nullable
     @Override
@@ -59,6 +61,7 @@ public class DashboardFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        refresh = view.findViewById(R.id.refresh);
         header = view.findViewById(R.id.header);
         emptyView = view.findViewById(R.id.emptyView);
         notifCard = view.findViewById(R.id.cardNotifications);
@@ -72,13 +75,8 @@ public class DashboardFragment extends Fragment {
         tvAvg = view.findViewById(R.id.tvAvgResponse);
         tvChecks = view.findViewById(R.id.tvChecks24);
         btnCheckAll = view.findViewById(R.id.btnCheckAll);
-        progress = view.findViewById(R.id.progress);
 
-        adapter = new MonitorAdapter(m -> {
-            Intent i = new Intent(requireContext(), MonitorDetailActivity.class);
-            i.putExtra(MonitorDetailActivity.EXTRA_ID, m.id);
-            startActivity(i);
-        });
+        adapter = new MonitorAdapter((m, card) -> MonitorDetailActivity.open(requireActivity(), m.id, card));
         RecyclerView rv = view.findViewById(R.id.recycler);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         rv.setNestedScrollingEnabled(false);
@@ -95,7 +93,13 @@ public class DashboardFragment extends Fragment {
                     else if (y < oldY - 8) fab.extend();
                 });
 
-        btnCheckAll.setOnClickListener(v -> checkAll());
+        refresh.setColorSchemeColors(ContextCompat.getColor(requireContext(), R.color.brand));
+        refresh.setOnRefreshListener(this::checkAll);
+        btnCheckAll.setOnClickListener(v -> {
+            refresh.setRefreshing(true);
+            checkAll();
+        });
+        view.findViewById(R.id.btnShare).setOnClickListener(v -> ReportBuilder.shareOverview(requireActivity()));
         view.findViewById(R.id.btnEnableNotif).setOnClickListener(v -> startActivity(
                 new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
@@ -116,7 +120,7 @@ public class DashboardFragment extends Fragment {
     public void onResume() {
         super.onResume();
         notifCard.setVisibility(NotificationHelper.canNotify(requireContext()) ? View.GONE : View.VISIBLE);
-        renderSummary(); // "last check 3m ago" moves with the clock
+        renderSummary();
     }
 
     private void renderSummary() {
@@ -129,32 +133,62 @@ public class DashboardFragment extends Fragment {
             else if (m.status == Monitor.STATUS_UP) up++;
             lastCheck = Math.max(lastCheck, m.lastCheckedAt);
         }
-        tvUp.setText(String.valueOf(up));
-        tvDown.setText(String.valueOf(down));
-        tvPaused.setText(String.valueOf(paused));
+        countTo(tvUp, up);
+        countTo(tvDown, down);
+        countTo(tvPaused, paused);
 
         boolean empty = monitors.isEmpty();
         emptyView.setVisibility(empty ? View.VISIBLE : View.GONE);
         listCard.setVisibility(empty ? View.GONE : View.VISIBLE);
 
+        int bg;
         if (empty) {
-            header.setBackgroundResource(R.drawable.bg_header);
+            bg = R.drawable.bg_header;
             tvHeadline.setText(R.string.headline_empty);
             tvSubline.setText(R.string.subline_empty);
         } else if (down > 0) {
-            header.setBackgroundResource(R.drawable.bg_header_down);
+            bg = R.drawable.bg_header_down;
             tvHeadline.setText(getResources().getQuantityString(R.plurals.headline_down, down, down));
             tvSubline.setText(lastCheckText(lastCheck));
         } else if (up == 0) {
-            header.setBackgroundResource(R.drawable.bg_header);
+            bg = R.drawable.bg_header;
             tvHeadline.setText(R.string.headline_waiting);
             tvSubline.setText(lastCheckText(lastCheck));
         } else {
-            header.setBackgroundResource(R.drawable.bg_header_up);
+            bg = R.drawable.bg_header_up;
             tvHeadline.setText(R.string.headline_all_up);
             tvSubline.setText(lastCheckText(lastCheck));
         }
-        btnCheckAll.setEnabled(monitors.size() - paused > 0 && progress.getVisibility() != View.VISIBLE);
+        if (bg != lastHeader) {
+            header.setBackgroundResource(bg);
+            if (lastHeader != 0) { // gentle "pop" when the overall state changes
+                header.setScaleX(0.96f);
+                header.setScaleY(0.96f);
+                header.animate().scaleX(1f).scaleY(1f).setDuration(350)
+                        .setInterpolator(new DecelerateInterpolator()).start();
+            }
+            lastHeader = bg;
+        }
+        btnCheckAll.setEnabled(monitors.size() - paused > 0 && !refresh.isRefreshing());
+    }
+
+    /** Animates a counter from its current value to the new one. */
+    private static void countTo(TextView tv, int target) {
+        int from;
+        try {
+            from = Integer.parseInt(tv.getText().toString());
+        } catch (NumberFormatException e) {
+            from = 0;
+        }
+        if (from == target) {
+            tv.setText(String.valueOf(target));
+            return;
+        }
+        ValueAnimator a = ValueAnimator.ofInt(from, target);
+        a.setDuration(600);
+        a.setInterpolator(new DecelerateInterpolator());
+        a.addUpdateListener(an -> tv.setText(String.valueOf(an.getAnimatedValue())));
+        a.start();
     }
 
     private String lastCheckText(long lastCheck) {
@@ -172,32 +206,15 @@ public class DashboardFragment extends Fragment {
 
     private void checkAll() {
         if (!NetworkUtils.isOnline(requireContext())) {
+            refresh.setRefreshing(false);
             Toast.makeText(requireContext(), R.string.offline, Toast.LENGTH_SHORT).show();
             return;
         }
-        List<Long> ids = new ArrayList<>();
-        for (Monitor m : monitors) if (m.active) ids.add(m.id);
-        if (ids.isEmpty()) return;
-
-        progress.setVisibility(View.VISIBLE);
         btnCheckAll.setEnabled(false);
-        final android.content.Context app = requireContext().getApplicationContext();
-        AtomicInteger remaining = new AtomicInteger(ids.size());
-        for (long id : ids) {
-            AppExecutors.network(() -> {
-                try {
-                    MonitorRepository.runCheck(app, id);
-                } finally {
-                    if (remaining.decrementAndGet() == 0) {
-                        AppExecutors.main(() -> {
-                            if (!isAdded()) return;
-                            progress.setVisibility(View.GONE);
-                            renderSummary();
-                            Toast.makeText(app, R.string.checked_all, Toast.LENGTH_SHORT).show();
-                        });
-                    }
-                }
-            });
-        }
+        CheckRunner.checkAll(requireContext(), () -> {
+            if (!isAdded()) return;
+            refresh.setRefreshing(false);
+            renderSummary();
+        });
     }
 }

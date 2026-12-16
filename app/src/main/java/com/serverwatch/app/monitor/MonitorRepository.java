@@ -7,6 +7,7 @@ import com.serverwatch.app.data.CheckResult;
 import com.serverwatch.app.data.Incident;
 import com.serverwatch.app.data.Monitor;
 import com.serverwatch.app.util.TimeUtils;
+import com.serverwatch.app.widget.StatusWidgetProvider;
 
 /**
  * Runs a check and records the result: saves the check, updates the monitor,
@@ -105,6 +106,7 @@ public final class MonitorRepository {
         }
 
         Monitor m = result[0];
+        StatusWidgetProvider.updateAll(ctx);
         if (m == null || !m.notify) return;
         if (transition[0] == 1) NotificationHelper.showDown(ctx, m, o.message);
         else if (transition[0] == 2) NotificationHelper.showRecovered(ctx, m, downtime[0]);

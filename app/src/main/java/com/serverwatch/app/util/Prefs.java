@@ -15,6 +15,9 @@ public final class Prefs {
     private static final String KEY_BACKGROUND = "background_checks";
     private static final String KEY_RETENTION = "retention_days";
     private static final String KEY_ASKED_NOTIF = "asked_notification_permission";
+    private static final String KEY_ONBOARDED = "onboarding_done";
+    private static final String KEY_APP_LOCK = "app_lock";
+    private static final String KEY_DYNAMIC = "dynamic_colors";
 
     private Prefs() { }
 
@@ -45,6 +48,17 @@ public final class Prefs {
     /** How many days of check history to keep. */
     public static int getRetentionDays(Context c) { return sp(c).getInt(KEY_RETENTION, 30); }
     public static void setRetentionDays(Context c, int days) { sp(c).edit().putInt(KEY_RETENTION, days).apply(); }
+
+    public static boolean onboardingDone(Context c) { return sp(c).getBoolean(KEY_ONBOARDED, false); }
+    public static void setOnboardingDone(Context c) { sp(c).edit().putBoolean(KEY_ONBOARDED, true).apply(); }
+
+    /** Ask for fingerprint / screen lock when the app opens. */
+    public static boolean appLockEnabled(Context c) { return sp(c).getBoolean(KEY_APP_LOCK, false); }
+    public static void setAppLockEnabled(Context c, boolean on) { sp(c).edit().putBoolean(KEY_APP_LOCK, on).apply(); }
+
+    /** Material You: take colours from the wallpaper on Android 12+. */
+    public static boolean dynamicColors(Context c) { return sp(c).getBoolean(KEY_DYNAMIC, true); }
+    public static void setDynamicColors(Context c, boolean on) { sp(c).edit().putBoolean(KEY_DYNAMIC, on).apply(); }
 
     public static boolean askedNotificationPermission(Context c) { return sp(c).getBoolean(KEY_ASKED_NOTIF, false); }
     public static void setAskedNotificationPermission(Context c) { sp(c).edit().putBoolean(KEY_ASKED_NOTIF, true).apply(); }

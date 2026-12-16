@@ -75,6 +75,16 @@ public class Monitor {
 
     public long createdAt;
 
+    /** Optional group / tag, e.g. "Client A" or "Production". Added in database version 2. */
+    public String groupName;
+
+    /** Most monitors one account can have, so a background run always finishes in time. */
+    public static final int MAX_MONITORS = 100;
+
+    public boolean hasGroup() {
+        return groupName != null && !groupName.trim().isEmpty();
+    }
+
     /** URL, or host:port for TCP monitors. */
     public String target() {
         if (type == TYPE_PORT) return host + ":" + port;

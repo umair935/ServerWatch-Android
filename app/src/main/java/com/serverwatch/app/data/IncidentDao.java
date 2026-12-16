@@ -31,6 +31,12 @@ public interface IncidentDao {
     @Query("SELECT * FROM incidents WHERE userId = :userId ORDER BY startedAt")
     List<Incident> getAllForUser(long userId);
 
+    @Query("SELECT COUNT(*) FROM incidents WHERE userId = :userId AND resolvedAt = 0")
+    LiveData<Integer> observeOngoingCount(long userId);
+
+    @Query("SELECT COUNT(*) FROM incidents WHERE monitorId = :monitorId AND startedAt >= :since")
+    int countSince(long monitorId, long since);
+
     @Query("DELETE FROM incidents WHERE monitorId = :monitorId")
     void deleteForMonitor(long monitorId);
 

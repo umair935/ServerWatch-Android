@@ -2,6 +2,7 @@ package com.serverwatch.app.ui.profile;
 
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.LayoutInflater;
@@ -35,6 +36,7 @@ import com.serverwatch.app.data.Monitor;
 import com.serverwatch.app.data.User;
 import com.serverwatch.app.monitor.WorkScheduler;
 import com.serverwatch.app.ui.auth.LoginActivity;
+import com.serverwatch.app.ui.lock.AppLock;
 import com.serverwatch.app.util.AppExecutors;
 import com.serverwatch.app.util.CsvBuilder;
 import com.serverwatch.app.util.PasswordUtils;
@@ -106,6 +108,28 @@ public class ProfileFragment extends Fragment {
                         .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
         rowTheme = bindRow(view.findViewById(R.id.rowTheme), R.drawable.ic_dark_mode, R.string.theme, null);
         rowTheme.setOnClickListener(v -> showThemePicker());
+
+        // Security & look
+        View rowLock = view.findViewById(R.id.rowAppLock);
+        bindSwitch(rowLock, R.drawable.ic_fingerprint, R.string.app_lock, R.string.app_lock_sub,
+                Prefs.appLockEnabled(requireContext()), on -> {
+                    if (on && !AppLock.isAvailable(requireContext())) {
+                        Toast.makeText(requireContext(), R.string.app_lock_unavailable, Toast.LENGTH_LONG).show();
+                        ((MaterialSwitch) rowLock.findViewById(R.id.rowSwitch)).setChecked(false);
+                        return;
+                    }
+                    Prefs.setAppLockEnabled(requireContext(), on);
+                });
+        View rowDynamic = view.findViewById(R.id.rowDynamic);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            bindSwitch(rowDynamic, R.drawable.ic_palette, R.string.dynamic_colors, R.string.dynamic_colors_sub,
+                    Prefs.dynamicColors(requireContext()), on -> {
+                        Prefs.setDynamicColors(requireContext(), on);
+                        requireActivity().recreate();
+                    });
+        } else {
+            rowDynamic.setVisibility(View.GONE);
+        }
 
         // Data
         bindRow(view.findViewById(R.id.rowExport), R.drawable.ic_download, R.string.export_csv,
@@ -401,6 +425,8 @@ public class ProfileFragment extends Fragment {
                 .setPositiveButton(R.string.logout, (d, w) -> {
                     WorkScheduler.cancel(requireContext());
                     Prefs.clearSession(requireContext());
+                    AppLock.reset();
+                    com.serverwatch.app.widget.StatusWidgetProvider.updateAll(requireContext());
                     goToLogin();
                 })
                 .show();

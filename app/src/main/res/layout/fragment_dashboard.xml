@@ -5,6 +5,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
         android:layout_width="match_parent"
@@ -75,13 +80,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/progress"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:indeterminate="true"
-                android:visibility="gone" />
 
             <!-- Notifications off warning -->
             <com.google.android.material.card.MaterialCardView
@@ -125,7 +123,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/notif_off_text"
                             android:textAppearance="?attr/textAppearanceBodySmall"
-                            android:textColor="@color/text_secondary" />
+                            android:textColor="?attr/colorOnSurfaceVariant" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
@@ -215,7 +213,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/uptime"
                                 android:textAppearance="?attr/textAppearanceLabelMedium"
-                                android:textColor="@color/text_secondary" />
+                                android:textColor="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -237,7 +235,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/avg_response"
                                 android:textAppearance="?attr/textAppearanceLabelMedium"
-                                android:textColor="@color/text_secondary" />
+                                android:textColor="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -259,7 +257,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/checks"
                                 android:textAppearance="?attr/textAppearanceLabelMedium"
-                                android:textColor="@color/text_secondary" />
+                                android:textColor="?attr/colorOnSurfaceVariant" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
@@ -289,6 +287,15 @@
                         android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnShare"
+                        style="@style/Widget.Material3.Button.IconButton.Outlined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="@string/share_status"
+                        app:icon="@drawable/ic_share" />
+
+                    <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCheckAll"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"
@@ -301,6 +308,7 @@
                     android:id="@+id/recycler"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layoutAnimation="@anim/layout_fall_down"
                     tools:itemCount="3"
                     tools:listitem="@layout/item_monitor" />
             </LinearLayout>
@@ -319,7 +327,7 @@
                     android:layout_width="96dp"
                     android:layout_height="96dp"
                     android:background="@drawable/bg_circle"
-                    android:backgroundTint="@color/brand_container">
+                    android:backgroundTint="?attr/colorPrimaryContainer">
 
                     <ImageView
                         android:layout_width="48dp"
@@ -327,7 +335,7 @@
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_dns"
-                        app:tint="@color/brand" />
+                        app:tint="?attr/colorPrimary" />
                 </FrameLayout>
 
                 <TextView
@@ -346,7 +354,7 @@
                     android:maxWidth="300dp"
                     android:text="@string/empty_dashboard_text"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="@color/text_secondary" />
+                    android:textColor="?attr/colorOnSurfaceVariant" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnEmptyAdd"
@@ -358,6 +366,7 @@
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAdd"
