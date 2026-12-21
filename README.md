@@ -7,7 +7,17 @@ An Android app that checks your websites, APIs and servers on a schedule and not
 ![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat&logo=android&logoColor=white)
 ![Room](https://img.shields.io/badge/Room-SQLite-003B57?style=flat&logo=sqlite&logoColor=white)
 
-<p align="center"><img src="store/feature_graphic_1024x500.png" alt="ServerWatch" width="640"></p>
+<p align="center"><img src="docs/images/poster.jpg" alt="ServerWatch overview" width="460"></p>
+
+## Screenshots
+
+<p>
+  <img src="docs/images/01-status-at-a-glance.jpg" alt="Status at a glance" width="49%">
+  <img src="docs/images/02-alerts-that-tell-you-why.jpg" alt="Alerts that tell you why" width="49%">
+  <img src="docs/images/03-every-monitor-in-one-list.jpg" alt="Every monitor in one list" width="49%">
+  <img src="docs/images/04-30-days-of-uptime.jpg" alt="30 days of uptime" width="49%">
+  <img src="docs/images/05-status-on-your-home-screen.jpg" alt="Status on your home screen" width="49%">
+</p>
 
 ## Features
 
@@ -28,12 +38,6 @@ An Android app that checks your websites, APIs and servers on a schedule and not
 - CSV export through the system file picker, and history kept for 7, 30 or 90 days
 - Local accounts with salted PBKDF2-SHA256 password hashes, and an optional fingerprint / face / screen-lock app lock
 - Material You: colours from the wallpaper on Android 12+, dark mode, animated splash screen, onboarding and Material motion between screens
-
-## Screens
-
-<p align="center"><img src="docs/poster/01.png" width="270"> <img src="docs/poster/02.png" width="270"> <img src="docs/poster/03.png" width="270"></p>
-
-<p align="center"><img src="docs/screens_1.png" width="800"><br><img src="docs/screens_2.png" width="800"></p>
 
 ## How it works
 
