@@ -31,6 +31,8 @@ An Android app that checks your websites, APIs and servers on a schedule and not
 
 ## Screens
 
+<p align="center"><img src="docs/poster/cover.png" width="270"> <img src="docs/poster/s_alert.png" width="270"> <img src="docs/poster/s_glance.png" width="270"></p>
+
 <p align="center"><img src="docs/screens_1.png" width="800"><br><img src="docs/screens_2.png" width="800"></p>
 
 ## How it works
